@@ -5,10 +5,7 @@ export async function callOpenAI(path, { body, timeout }) {
 
   const response = await fetch(base.replace(/\/$/, "") + path, {
     method: "POST",
-    headers: {
-      Authorization: "Bearer " + key,
-      ...(body instanceof FormData ? {} : { "Content-Type": "application/json" }),
-    },
+    headers: { Authorization: "Bearer " + key, "Content-Type": "application/json" },
     body,
     signal: AbortSignal.timeout(timeout),
   });
@@ -20,4 +17,31 @@ export async function callOpenAI(path, { body, timeout }) {
     throw new Error("AI gateway returned " + response.status + safeCode);
   }
   return response.json();
+}
+
+export async function repaintWithGemini(photo, prompt) {
+  const key = process.env.GEMINI_API_KEY;
+  const base = process.env.GOOGLE_GEMINI_BASE_URL || "https://generativelanguage.googleapis.com";
+  if (!key) throw new Error("AI gateway configuration is unavailable");
+
+  const input = Buffer.from(await photo.arrayBuffer()).toString("base64");
+  const response = await fetch(
+    base.replace(/\/$/, "") + "/v1beta/models/gemini-3.1-flash-lite-image:generateContent",
+    {
+      method: "POST",
+      headers: { "x-goog-api-key": key, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: prompt }, { inlineData: { mimeType: photo.type, data: input } }] }],
+        generationConfig: { responseModalities: ["IMAGE"] },
+      }),
+      signal: AbortSignal.timeout(53_000),
+    },
+  );
+  if (!response.ok) throw new Error("AI gateway returned " + response.status);
+  const result = await response.json();
+  const parts = result.candidates?.[0]?.content?.parts ?? [];
+  const image = parts.map((part) => part.inlineData).find((data) =>
+    data?.data && ["image/jpeg", "image/png", "image/webp"].includes(data.mimeType));
+  if (!image) throw new Error("AI gateway returned no image");
+  return { bytes: Buffer.from(image.data, "base64"), type: image.mimeType };
 }

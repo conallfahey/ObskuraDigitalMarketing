@@ -1,5 +1,5 @@
 import { PAINT_COLORS } from "../../sites/vatos-painting/lib/palette.js";
-import { callOpenAI } from "../lib/vatos-ai.mjs";
+import { repaintWithGemini } from "../lib/vatos-ai.mjs";
 
 const maxPhotoSize = 2_000_000;
 const headers = { "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow" };
@@ -25,21 +25,13 @@ export default async function handler(request) {
     return fail("Choose a valid JPEG photo.", 400);
   }
 
-  const body = new FormData();
-  body.set("model", "gpt-image-1.5");
-  body.set("image", photo, "photo.jpg");
-  body.set("size", "1024x1024");
-  body.set("quality", "low");
-  body.set("output_format", "jpeg");
-  body.set("prompt", `Change the paint on the ${surface} wall surfaces in this photograph to ${color.name} (${color.hex}).
+  const prompt = `Change the paint on the ${surface} wall surfaces in this photograph to ${color.name} (${color.hex}).
     Preserve the original scene, framing, architecture, openings, furniture, plants, shadows and lighting.
-    Render a realistic coat of paint. Do not add text or a watermark.`);
+    Render a realistic coat of paint. Do not add text or a watermark.`;
   try {
-    const result = await callOpenAI("/images/edits", { body, timeout: 53_000 });
-    const image = result.data?.[0]?.b64_json;
-    if (!image) throw new Error("AI gateway returned no image");
-    return new Response(Buffer.from(image, "base64"), {
-      headers: { ...headers, "Content-Type": "image/jpeg" },
+    const image = await repaintWithGemini(photo, prompt);
+    return new Response(image.bytes, {
+      headers: { ...headers, "Content-Type": image.type },
     });
   } catch (error) {
     console.error("Vatos repaint failed", error.name,
