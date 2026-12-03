@@ -1,4 +1,4 @@
 /sites /sites/index.html 200
-/sites/vatos-painting https://vatos-vision-quote.base44.app/ 302
-/sites/vatos-painting/* https://vatos-vision-quote.base44.app/:splat 302
+/sites/vatos-painting /sites/vatos-painting/index.html 200
+/sites/vatos-painting/* /sites/vatos-painting/index.html 200
 /* /index.html 200

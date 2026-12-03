@@ -1,0 +1,57 @@
+export const REVIEWS = [
+  {
+    name: "Dennise Bentle",
+    rating: 5,
+    date: "Nov 2026",
+    service: "Exterior trim",
+    text: "Vatos painting did an amazing job! We hired them to paint the exterior trim on our two story house including the shutters and garage doors. They were affordable and communicated every step of the way. Their team was friendly and professional. We were extremely pleased with their work.",
+  },
+  {
+    name: "Emily L.",
+    rating: 5,
+    date: "Oct 2025",
+    service: "Ceiling repaint",
+    text: "No one responded as quickly as Cesar. From the initial consultation he demonstrated professionalism, expertise and genuine care for his work. He made sure to use zero VOC Sherwin-Williams products only. The ceiling came out beautifully, smooth and flawless.",
+  },
+  {
+    name: "Zakery Dodson",
+    rating: 5,
+    service: "Full interior",
+    text: "Cesar and his team were the best group of guys I have had the pleasure of working with. Well informed, easy to communicate with, and the job done efficiently, on time, with a great attitude. I will continue to always use them.",
+  },
+  {
+    name: "Cindy Cisneros",
+    rating: 5,
+    date: "Oct 2026",
+    service: "Interior repaint",
+    text: "Thank you from the bottom of my heart for your exceptional service. Your professionalism, advice, humor and fair prices will definitely have me calling you again. Nobody will ever paint my next home but you guys.",
+  },
+  {
+    name: "Nathan Ribar",
+    rating: 5,
+    date: "Nov 2026",
+    service: "Repaint",
+    text: "Cesar and his crew do great work. Great experience.",
+  },
+  {
+    name: "Jeremy M.",
+    rating: 5,
+    date: "Sep 2025",
+    service: "Interior",
+    text: "Hired Cesar to paint my house and my daughter's room. They did an amazing job. Quick response time and great customer service.",
+  },
+  {
+    name: "Cindy Cisneros",
+    rating: 5,
+    date: "Oct 2026",
+    service: "Full home",
+    text: "Thank you for exceptional service. Your professionalism, advice and pricing will have me calling you again when I find my new place. Nobody will paint my next home but you guys.",
+  },
+  {
+    name: "Amy",
+    rating: 5,
+    date: "Oct 2025",
+    text: "Timely, professional and incredibly kind. He took great care with the space, paid attention to every detail and left everything spotless. Clean lines, smooth finishes, a beautifully refreshed room.",
+    service: "Interior",
+  },
+];
