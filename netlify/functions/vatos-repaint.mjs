@@ -1,5 +1,5 @@
 import { PAINT_COLORS } from "../../sites/vatos-painting/lib/palette.js";
-import { repaintWithGemini } from "../lib/vatos-ai.mjs";
+import { repaintWithGemini, repaintWithOpenAI } from "../lib/vatos-ai.mjs";
 
 const maxPhotoSize = 2_000_000;
 const headers = { "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow" };
@@ -29,7 +29,14 @@ export default async function handler(request) {
     Preserve the original scene, framing, architecture, openings, furniture, plants, shadows and lighting.
     Render a realistic coat of paint. Do not add text or a watermark.`;
   try {
-    const image = await repaintWithGemini(photo, prompt);
+    const start = Date.now();
+    const image = await repaintWithGemini(photo, prompt).catch((error) => {
+      // An unsupported request can be retried on the second provider within this function's time budget.
+      if (![400, 404, 405, 415, 422, 501].includes(error.upstreamStatus) || Date.now() - start > 7_000) {
+        throw error;
+      }
+      return repaintWithOpenAI(photo, prompt);
+    });
     return new Response(image.bytes, {
       headers: { ...headers, "Content-Type": image.type },
     });
