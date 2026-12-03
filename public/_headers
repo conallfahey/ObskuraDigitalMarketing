@@ -1,0 +1,4 @@
+/sites
+  X-Robots-Tag: noindex, nofollow
+/sites/*
+  X-Robots-Tag: noindex, nofollow
